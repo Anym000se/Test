@@ -1,0 +1,69 @@
+const Database = require('better-sqlite3');
+const path = require('path');
+const fs = require('fs');
+
+const dataDir = path.join(__dirname, '../data');
+if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
+
+const db = new Database(path.join(dataDir, 'waitlisted.db'));
+
+db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS waitlists (
+    id         TEXT PRIMARY KEY,
+    name       TEXT NOT NULL,
+    public_key TEXT UNIQUE NOT NULL,
+    secret_key TEXT UNIQUE NOT NULL,
+    settings   TEXT NOT NULL DEFAULT '{}',
+    created_at INTEGER NOT NULL DEFAULT (unixepoch())
+  );
+
+  CREATE TABLE IF NOT EXISTS subscribers (
+    id            TEXT PRIMARY KEY,
+    waitlist_id   TEXT NOT NULL,
+    email         TEXT NOT NULL,
+    name          TEXT,
+    referral_code TEXT UNIQUE NOT NULL,
+    referred_by   TEXT,
+    position      INTEGER NOT NULL,
+    points        INTEGER NOT NULL DEFAULT 0,
+    created_at    INTEGER NOT NULL DEFAULT (unixepoch()),
+    FOREIGN KEY (waitlist_id) REFERENCES waitlists(id),
+    UNIQUE(waitlist_id, email)
+  );
+
+  CREATE TABLE IF NOT EXISTS tasks (
+    id          TEXT PRIMARY KEY,
+    waitlist_id TEXT NOT NULL,
+    type        TEXT NOT NULL,
+    label       TEXT NOT NULL,
+    config      TEXT NOT NULL DEFAULT '{}',
+    points      INTEGER NOT NULL DEFAULT 10,
+    active      INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (waitlist_id) REFERENCES waitlists(id)
+  );
+
+  CREATE TABLE IF NOT EXISTS task_completions (
+    id            TEXT PRIMARY KEY,
+    subscriber_id TEXT NOT NULL,
+    task_id       TEXT NOT NULL,
+    completed_at  INTEGER NOT NULL DEFAULT (unixepoch()),
+    FOREIGN KEY (subscriber_id) REFERENCES subscribers(id),
+    FOREIGN KEY (task_id) REFERENCES tasks(id),
+    UNIQUE(subscriber_id, task_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS integrations (
+    id          TEXT PRIMARY KEY,
+    waitlist_id TEXT NOT NULL,
+    provider    TEXT NOT NULL,
+    config      TEXT NOT NULL DEFAULT '{}',
+    active      INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (waitlist_id) REFERENCES waitlists(id),
+    UNIQUE(waitlist_id, provider)
+  );
+`);
+
+module.exports = db;

@@ -1,0 +1,78 @@
+/* Nav links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #6b7280;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+.nav-link:hover { background: #f3f4f6; color: #111827; }
+.nav-link.active { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+
+/* Stat cards */
+.stat-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.stat-label { font-size: 0.78rem; color: #9ca3af; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.stat-val { font-size: 2rem; font-weight: 800; color: #111827; line-height: 1; }
+
+/* Leaderboard rows */
+.lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+.lb-rank { font-weight: 700; color: #9ca3af; width: 20px; }
+.lb-rank.gold { color: #d97706; }
+.lb-rank.silver { color: #6b7280; }
+.lb-rank.bronze { color: #92400e; }
+.lb-email { flex: 1; mx-2: 1; truncate: 1; color: #374151; font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0 10px; }
+.lb-refs { font-size: 0.78rem; color: #6366f1; font-weight: 600; background: #eef2ff; padding: 2px 8px; border-radius: 99px; }
+
+/* Quest cards */
+.quest-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.quest-type-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+/* Integration cards */
+.integration-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+.integration-card .provider-logo {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.integration-card h3 { font-weight: 600; margin-bottom: 4px; }
+.integration-card p { font-size: 0.8rem; color: #9ca3af; margin-bottom: 12px; }
+
+/* Code blocks */
+pre { tab-size: 2; }
