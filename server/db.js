@@ -11,13 +11,24 @@ db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
 db.exec(`
+  CREATE TABLE IF NOT EXISTS customers (
+    id                     TEXT PRIMARY KEY,
+    email                  TEXT UNIQUE NOT NULL,
+    stripe_customer_id     TEXT,
+    stripe_subscription_id TEXT,
+    plan                   TEXT NOT NULL DEFAULT 'free',
+    created_at             INTEGER NOT NULL DEFAULT (unixepoch())
+  );
+
   CREATE TABLE IF NOT EXISTS waitlists (
-    id         TEXT PRIMARY KEY,
-    name       TEXT NOT NULL,
-    public_key TEXT UNIQUE NOT NULL,
-    secret_key TEXT UNIQUE NOT NULL,
-    settings   TEXT NOT NULL DEFAULT '{}',
-    created_at INTEGER NOT NULL DEFAULT (unixepoch())
+    id          TEXT PRIMARY KEY,
+    name        TEXT NOT NULL,
+    public_key  TEXT UNIQUE NOT NULL,
+    secret_key  TEXT UNIQUE NOT NULL,
+    customer_id TEXT,
+    settings    TEXT NOT NULL DEFAULT '{}',
+    created_at  INTEGER NOT NULL DEFAULT (unixepoch()),
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
   );
 
   CREATE TABLE IF NOT EXISTS subscribers (

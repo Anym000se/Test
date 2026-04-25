@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Waitlisted — Turn your waitlist into a growth engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-bg {
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,.25) 0%, transparent 70%),
+                  #0a0a0f;
+    }
+    .card-glow { box-shadow: 0 0 0 1px rgba(99,102,241,.2), 0 4px 24px rgba(0,0,0,.4); }
+    .feature-icon { background: linear-gradient(135deg, #6366f1, #a855f7); }
+    .pricing-highlight { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#0a0a0f] text-white">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 inset-x-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/30">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <span class="text-lg font-bold gradient-text">waitlisted</span>
+      <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+        <a href="/dashboard" class="hover:text-white transition">Dashboard</a>
+      </div>
+      <a href="#get-started" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition">Get started free</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg pt-40 pb-28 px-6 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-medium mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+        Used by 400+ early-stage founders
+      </div>
+      <h1 class="text-5xl md:text-6xl font-black tracking-tight leading-tight mb-6">
+        Turn your waitlist into<br/><span class="gradient-text">a growth engine</span>
+      </h1>
+      <p class="text-lg text-gray-400 max-w-xl mx-auto mb-10">
+        One script tag. Viral referrals, quest rewards, real-time position updates, and a live social proof counter — out of the box.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="#get-started" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold transition text-sm">Start for free →</a>
+        <a href="#demo" class="px-6 py-3 rounded-xl border border-white/10 hover:border-white/20 font-semibold transition text-sm text-gray-300">See it live</a>
+      </div>
+      <p class="mt-4 text-xs text-gray-600">No credit card required · Free tier available</p>
+    </div>
+  </section>
+
+  <!-- Social proof bar -->
+  <div class="border-y border-white/5 bg-white/[.02] py-5 px-6">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-8 text-sm text-gray-500">
+      <span>Works with</span>
+      <span class="text-white font-medium">Framer</span>
+      <span class="text-white font-medium">Webflow</span>
+      <span class="text-white font-medium">Mailchimp</span>
+      <span class="text-white font-medium">ConvertKit</span>
+      <span class="text-white font-medium">Airtable</span>
+      <span class="text-white font-medium">Notion</span>
+      <span>and any HTML page</span>
+    </div>
+  </div>
+
+  <!-- Widget demo -->
+  <section id="demo" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Live demo</p>
+        <h2 class="text-3xl font-bold mb-4">Drop in one script tag.<br/>Everything else is handled.</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Paste a single snippet onto any landing page. Your visitors see a polished signup form, get a real-time position number, and immediately have a referral link to share.
+        </p>
+        <div class="bg-[#111] border border-white/10 rounded-xl p-4 font-mono text-xs text-green-400 leading-relaxed">
+          &lt;script<br/>
+          &nbsp;&nbsp;src="https://cdn.waitlisted.co/v1/waitlisted.js"<br/>
+          &nbsp;&nbsp;data-waitlisted-key="<span class="text-indigo-400">pk_YOUR_KEY</span>"<br/>
+          &gt;&lt;/script&gt;
+        </div>
+      </div>
+
+      <!-- Mock widget preview -->
+      <div class="card-glow bg-[#111] rounded-2xl p-6 border border-white/5">
+        <div id="widget-demo-form">
+          <p class="font-bold text-white text-base mb-1">Join the Waitlist</p>
+          <p class="text-sm text-gray-500 mb-4">Be first to know when we launch.</p>
+          <input id="demo-name" type="text" placeholder="Your name (optional)" class="w-full mb-2 px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 outline-none focus:border-indigo-500"/>
+          <input id="demo-email" type="email" placeholder="your@email.com" class="w-full mb-3 px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 outline-none focus:border-indigo-500"/>
+          <p id="demo-error" class="text-xs text-red-400 mb-2 hidden"></p>
+          <button id="demo-join-btn" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-semibold transition">Get Early Access</button>
+        </div>
+
+        <div id="widget-demo-position" class="hidden text-center">
+          <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Your position</p>
+          <p id="demo-pos-num" class="text-5xl font-black text-indigo-400">#—</p>
+          <p class="text-xs text-gray-600 mt-1">out of <span id="demo-pos-total">—</span> on the waitlist</p>
+          <div class="bg-indigo-950/50 border border-indigo-500/20 rounded-xl p-3 mt-4 text-left">
+            <p class="text-xs text-indigo-300 font-semibold mb-2">Refer friends → move up faster</p>
+            <div class="flex gap-2">
+              <input type="text" value="waitlisted.co/?ref=DEMO123" readonly class="flex-1 px-2 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-gray-300 outline-none"/>
+              <button id="demo-copy" class="px-3 py-1.5 bg-indigo-600 rounded-lg text-xs font-semibold hover:bg-indigo-500 transition">Copy</button>
+            </div>
+          </div>
+          <div class="mt-4 text-left">
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-2">Complete quests to move up</p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2">
+                <div>
+                  <p class="text-xs font-medium text-white">Follow us on X</p>
+                  <p class="text-xs text-gray-600">+10 pts · move up 5 spots</p>
+                </div>
+                <button class="px-3 py-1 bg-indigo-600 rounded-md text-xs font-semibold hover:bg-indigo-500 transition">Start</button>
+              </div>
+              <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-3 py-2">
+                <div>
+                  <p class="text-xs font-medium text-white">Join our Discord</p>
+                  <p class="text-xs text-gray-600">+15 pts · move up 7 spots</p>
+                </div>
+                <button class="px-3 py-1 bg-indigo-600 rounded-md text-xs font-semibold hover:bg-indigo-500 transition">Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Everything you need</p>
+        <h2 class="text-3xl font-bold">Built to go viral. Built to convert.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">🎯</div>
+          <h3 class="font-semibold mb-2">Quest system</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Reward signups for following on X, joining Discord, sharing on LinkedIn, or answering a question. Each quest boosts their position.</p>
+        </div>
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">⚡</div>
+          <h3 class="font-semibold mb-2">Real-time position ticker</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Positions update live via WebSocket. Users see themselves climb the list as friends join — the psychological hook that drives shares.</p>
+        </div>
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">🔗</div>
+          <h3 class="font-semibold mb-2">Viral referral links</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Every signup gets a unique referral link. Each friend they refer moves them up 3 spots and awards 5 points automatically.</p>
+        </div>
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">📊</div>
+          <h3 class="font-semibold mb-2">Social proof counter</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">A second embeddable widget shows a live animated count of people on your waitlist. Drop it anywhere on your site.</p>
+        </div>
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">🧩</div>
+          <h3 class="font-semibold mb-2">Framer &amp; Webflow native</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">First-class Framer code component with property controls. Webflow embed snippet with one-line config. No hacks needed.</p>
+        </div>
+        <div class="bg-white/[.03] border border-white/5 rounded-2xl p-6">
+          <div class="feature-icon w-9 h-9 rounded-lg flex items-center justify-center text-lg mb-4">🔌</div>
+          <h3 class="font-semibold mb-2">One-click integrations</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Automatically sync every signup to Mailchimp, ConvertKit, Airtable, or Notion — no CSV exports, no Zapier needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof widget demo -->
+  <section class="py-16 px-6 border-t border-white/5">
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="text-sm text-gray-500 mb-4">Drop this anywhere on your site:</p>
+      <div class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-white text-sm font-medium">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span id="proof-counter">2,847</span>
+        <span class="text-gray-400">people waiting</span>
+      </div>
+      <p class="text-xs text-gray-600 mt-3">Updates live via WebSocket — no page refresh needed</p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Pricing</p>
+        <h2 class="text-3xl font-bold">Simple, founder-friendly pricing</h2>
+        <p class="text-gray-500 text-sm mt-2">Start free. Upgrade when you grow.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Free -->
+        <div class="bg-white/[.03] border border-white/10 rounded-2xl p-6 flex flex-col">
+          <p class="text-sm font-semibold text-gray-400 mb-1">Free</p>
+          <p class="text-4xl font-black mb-1">$0</p>
+          <p class="text-xs text-gray-600 mb-6">forever</p>
+          <ul class="space-y-2.5 text-sm text-gray-400 mb-8 flex-1">
+            <li class="flex gap-2"><span class="text-green-400">✓</span> 1 waitlist</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Up to 500 subscribers</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Referral links</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Quest system</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Real-time position ticker</li>
+            <li class="flex gap-2"><span class="text-gray-600">✗</span> Integrations</li>
+          </ul>
+          <button onclick="openModal('free')" class="w-full py-2.5 border border-white/10 hover:border-indigo-500/50 rounded-xl text-sm font-semibold transition">Get started free</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-highlight rounded-2xl p-6 flex flex-col relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-white text-indigo-700 rounded-full text-xs font-bold">Most popular</div>
+          <p class="text-sm font-semibold text-indigo-200 mb-1">Pro</p>
+          <p class="text-4xl font-black mb-1">$29<span class="text-lg font-normal text-indigo-200">/mo</span></p>
+          <p class="text-xs text-indigo-300 mb-6">billed monthly</p>
+          <ul class="space-y-2.5 text-sm text-indigo-100 mb-8 flex-1">
+            <li class="flex gap-2"><span>✓</span> 5 waitlists</li>
+            <li class="flex gap-2"><span>✓</span> Unlimited subscribers</li>
+            <li class="flex gap-2"><span>✓</span> Everything in Free</li>
+            <li class="flex gap-2"><span>✓</span> All integrations</li>
+            <li class="flex gap-2"><span>✓</span> CSV export</li>
+            <li class="flex gap-2"><span>✓</span> Priority support</li>
+          </ul>
+          <button onclick="openModal('pro')" class="w-full py-2.5 bg-white text-indigo-700 rounded-xl text-sm font-bold hover:bg-indigo-50 transition">Start Pro</button>
+        </div>
+
+        <!-- Growth -->
+        <div class="bg-white/[.03] border border-white/10 rounded-2xl p-6 flex flex-col">
+          <p class="text-sm font-semibold text-gray-400 mb-1">Growth</p>
+          <p class="text-4xl font-black mb-1">$79<span class="text-lg font-normal text-gray-500">/mo</span></p>
+          <p class="text-xs text-gray-600 mb-6">billed monthly</p>
+          <ul class="space-y-2.5 text-sm text-gray-400 mb-8 flex-1">
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Unlimited waitlists</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Unlimited subscribers</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Everything in Pro</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> White-label (remove branding)</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Custom domain widget</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span> Dedicated support</li>
+          </ul>
+          <button onclick="openModal('growth')" class="w-full py-2.5 border border-white/10 hover:border-indigo-500/50 rounded-xl text-sm font-semibold transition">Start Growth</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Get started / CTA -->
+  <section id="get-started" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-lg mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-3">Ready to launch?</h2>
+      <p class="text-gray-400 text-sm mb-8">Create your first waitlist in 60 seconds. No credit card needed.</p>
+      <button onclick="openModal('free')" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-semibold transition">Create my waitlist →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8 px-6 text-center text-xs text-gray-600">
+    <span class="gradient-text font-bold text-sm">waitlisted</span>
+    <span class="mx-3">·</span>
+    <a href="/dashboard" class="hover:text-gray-400 transition">Dashboard</a>
+    <span class="mx-3">·</span>
+    <span>© 2026 Waitlisted. All rights reserved.</span>
+  </footer>
+
+  <!-- Signup Modal -->
+  <div id="signup-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center px-4">
+    <div class="bg-[#111] border border-white/10 rounded-2xl p-7 w-full max-w-sm card-glow">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-bold text-lg" id="modal-title">Get started</h3>
+        <button onclick="closeModal()" class="text-gray-500 hover:text-white transition text-lg leading-none">✕</button>
+      </div>
+      <div class="space-y-3">
+        <input id="modal-name" type="text" placeholder="Waitlist name (e.g. My App Launch)" class="w-full px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 outline-none focus:border-indigo-500"/>
+        <input id="modal-email" type="email" placeholder="your@email.com" class="w-full px-3 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-gray-600 outline-none focus:border-indigo-500"/>
+        <p id="modal-error" class="text-xs text-red-400 hidden"></p>
+        <button id="modal-btn" onclick="handleSignup()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-semibold transition">Create waitlist</button>
+        <p class="text-center text-xs text-gray-600" id="modal-footnote">Free forever · No credit card required</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
