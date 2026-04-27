@@ -39,11 +39,16 @@ const waitlistRouter = require('./routes/waitlist');
 const tasksRouter = require('./routes/tasks');
 const dashboardRouter = require('./routes/dashboard');
 const integrationsRouter = require('./routes/integrations');
+const mtgRouter = require('./routes/mtg');
 
 app.use('/api/waitlist', waitlistRouter);
 app.use('/api/waitlist/:publicKey/tasks', tasksRouter);
 app.use('/api/waitlist/:publicKey/dashboard', dashboardRouter);
 app.use('/api/waitlist/:publicKey/integrations', integrationsRouter);
+app.use('/api/mtg', mtgRouter);
+
+// MTG inventory app
+app.use('/mtg', express.static(path.join(__dirname, '../mtg')));
 
 app.get('/health', (_, res) => res.json({ ok: true }));
 
@@ -54,4 +59,5 @@ server.listen(PORT, () => {
   console.log(`Dashboard: http://localhost:${PORT}/dashboard`);
   console.log(`Widget:    http://localhost:${PORT}/widget/waitlisted.js`);
   console.log(`Widget CDN path example: http://localhost:${PORT}/widget/v1/waitlisted.js`);
+  console.log(`MTG Inventory:  http://localhost:${PORT}/mtg`);
 });

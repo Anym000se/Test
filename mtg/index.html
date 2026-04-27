@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTG Inventory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/>
+        <line x1="12" y1="2" x2="12" y2="22"/>
+        <line x1="2" y1="8.5" x2="22" y2="8.5"/>
+        <line x1="2" y1="15.5" x2="22" y2="15.5"/>
+      </svg>
+      <span class="brand-name">MTG Inventory</span>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-view="inventory">Inventory</button>
+      <button class="tab-btn" data-view="decks">Decks</button>
+      <button class="tab-btn" data-view="ai">AI Strategy</button>
+    </nav>
+  </header>
+
+  <!-- ── INVENTORY ── -->
+  <section id="view-inventory" class="view active">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="inventory-search" class="search-input" placeholder="Search your collection…" />
+      </div>
+      <select id="format-filter" class="select">
+        <option value="all">All Formats</option>
+        <option value="commander">Commander</option>
+        <option value="standard">Standard</option>
+        <option value="pioneer">Pioneer</option>
+        <option value="modern">Modern</option>
+        <option value="legacy">Legacy</option>
+        <option value="vintage">Vintage</option>
+        <option value="pauper">Pauper</option>
+        <option value="brawl">Brawl</option>
+      </select>
+      <button id="add-card-btn" class="btn btn-primary">+ Add Card</button>
+    </div>
+    <div id="inventory-stats" class="stats-bar"></div>
+    <div id="card-grid" class="card-grid"></div>
+    <div id="inventory-empty" class="empty-state" hidden>
+      <p>No cards yet. Add your first card to get started.</p>
+    </div>
+  </section>
+
+  <!-- ── DECKS ── -->
+  <section id="view-decks" class="view" hidden>
+    <div class="decks-layout">
+      <aside class="decks-sidebar">
+        <button id="create-deck-btn" class="btn btn-primary btn-full">+ New Deck</button>
+        <div id="deck-list" class="deck-list"></div>
+        <div id="decks-empty" class="empty-state" hidden>
+          <p>No decks yet.</p>
+        </div>
+      </aside>
+      <div id="deck-detail" class="deck-detail">
+        <div class="deck-detail-empty">
+          <p>Select a deck to view its cards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AI STRATEGY ── -->
+  <section id="view-ai" class="view" hidden>
+    <div class="ai-layout">
+      <div class="ai-controls card-surface">
+        <h2 class="ai-title">AI Strategy Analysis</h2>
+        <p class="ai-subtitle">Claude will analyse your cards and suggest strategies, synergies, and deck ideas.</p>
+
+        <div class="form-row">
+          <label class="form-label">Format</label>
+          <select id="ai-format" class="select">
+            <option value="commander">Commander / EDH</option>
+            <option value="standard">Standard</option>
+            <option value="pioneer">Pioneer</option>
+            <option value="modern">Modern</option>
+            <option value="legacy">Legacy</option>
+            <option value="vintage">Vintage</option>
+            <option value="pauper">Pauper</option>
+            <option value="brawl">Brawl</option>
+            <option value="historic_brawl">Historic Brawl</option>
+            <option value="draft">Draft</option>
+            <option value="sealed">Sealed</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Analyse</label>
+          <select id="ai-source" class="select">
+            <option value="">My full inventory</option>
+          </select>
+        </div>
+
+        <button id="ai-analyse-btn" class="btn btn-primary btn-full">✨ Analyse Strategy</button>
+        <div id="ai-error" class="error-msg" hidden></div>
+      </div>
+
+      <div id="ai-result" class="ai-result" hidden>
+        <div class="ai-result-header">
+          <span id="ai-result-meta" class="ai-result-meta"></span>
+          <button id="ai-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+        <div id="ai-result-body" class="ai-result-body prose"></div>
+      </div>
+
+      <div id="ai-loading" class="ai-loading" hidden>
+        <div class="spinner"></div>
+        <p>Analysing your cards…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ADD CARD MODAL ── -->
+  <dialog id="add-card-modal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3>Add Card to Inventory</h3>
+        <button class="modal-close" id="modal-close-btn">✕</button>
+      </div>
+
+      <div class="search-autocomplete">
+        <input type="text" id="card-search-input" class="search-input" placeholder="Search card name…" autocomplete="off" />
+        <ul id="autocomplete-list" class="autocomplete-list" hidden></ul>
+      </div>
+
+      <div id="card-preview" class="card-preview" hidden>
+        <img id="preview-img" class="preview-img" src="" alt="" />
+        <div class="preview-info">
+          <div class="preview-name" id="preview-name"></div>
+          <div class="preview-type" id="preview-type"></div>
+          <div class="preview-text" id="preview-text"></div>
+          <div class="preview-meta" id="preview-meta"></div>
+
+          <div class="form-row">
+            <label class="form-label">Quantity</label>
+            <input type="number" id="add-quantity" class="input-sm" value="1" min="1" max="99" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Condition</label>
+            <select id="add-condition" class="select select-sm">
+              <option value="NM">Near Mint (NM)</option>
+              <option value="LP">Lightly Played (LP)</option>
+              <option value="MP">Moderately Played (MP)</option>
+              <option value="HP">Heavily Played (HP)</option>
+              <option value="DMG">Damaged (DMG)</option>
+            </select>
+          </div>
+          <div class="form-row form-row-inline">
+            <label class="form-label">Foil</label>
+            <input type="checkbox" id="add-foil" />
+          </div>
+
+          <button id="confirm-add-btn" class="btn btn-primary btn-full">Add to Inventory</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ── CREATE DECK MODAL ── -->
+  <dialog id="create-deck-modal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3>New Deck</h3>
+        <button class="modal-close" id="deck-modal-close-btn">✕</button>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Deck Name</label>
+        <input type="text" id="deck-name-input" class="search-input" placeholder="e.g. Atraxa Superfriends" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Format</label>
+        <select id="deck-format-select" class="select">
+          <option value="commander">Commander / EDH</option>
+          <option value="standard">Standard</option>
+          <option value="pioneer">Pioneer</option>
+          <option value="modern">Modern</option>
+          <option value="legacy">Legacy</option>
+          <option value="vintage">Vintage</option>
+          <option value="pauper">Pauper</option>
+          <option value="brawl">Brawl</option>
+          <option value="historic_brawl">Historic Brawl</option>
+        </select>
+      </div>
+      <button id="confirm-create-deck-btn" class="btn btn-primary btn-full">Create Deck</button>
+    </div>
+  </dialog>
+
+  <!-- ── ADD TO DECK MODAL ── -->
+  <dialog id="add-to-deck-modal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3 id="add-to-deck-title">Add to Deck</h3>
+        <button class="modal-close" id="add-to-deck-close-btn">✕</button>
+      </div>
+      <div id="deck-pick-list" class="deck-pick-list"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
