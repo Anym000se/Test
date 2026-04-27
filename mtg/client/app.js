@@ -13,7 +13,7 @@ const state = {
 async function api(method, path, body) {
   const opts = { method, headers: { 'Content-Type': 'application/json' } };
   if (body !== undefined) opts.body = JSON.stringify(body);
-  const res = await fetch('/api/mtg' + path, opts);
+  const res = await fetch('/api' + path, opts);
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
@@ -155,7 +155,7 @@ cardSearchInput.addEventListener('input', () => {
 
 async function fetchAutocomplete(q) {
   try {
-    const data = await api('GET', `/scryfall/autocomplete?q=${encodeURIComponent(q)}`);
+    const data = await api('GET', `/cards/scryfall/autocomplete?q=${encodeURIComponent(q)}`);
     const names = data.data?.slice(0, 8) ?? [];
     if (!names.length) { autocompleteList.hidden = true; return; }
     autocompleteList.innerHTML = names.map(n =>
@@ -176,7 +176,7 @@ async function fetchCardPreview(name) {
   cardPreview.hidden = true;
   state.previewCard = null;
   try {
-    const card = await api('GET', `/scryfall/named?q=${encodeURIComponent(name)}`);
+    const card = await api('GET', `/cards/scryfall/named?q=${encodeURIComponent(name)}`);
     state.previewCard = card;
     const face = card.card_faces?.[0] ?? card;
     document.getElementById('preview-img').src   = face.image_uris?.normal ?? card.image_uris?.normal ?? '';
